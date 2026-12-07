@@ -46,6 +46,7 @@ nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12
 .soc{display:inline-flex;gap:6px;vertical-align:middle;margin-left:6px}
 .soc a{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--silver);color:var(--silver);text-decoration:none;font-size:12px;font-weight:700;line-height:1;transition:.15s}
 .soc a:hover,.soc a:focus-visible{border-color:var(--gold);color:#000;background:var(--gold)}
+.navsoc{margin-left:4px;align-self:center;position:relative;top:2px}.navsoc a{padding:0!important}
 .soc svg{width:14px;height:14px}
 .facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600}
 .side{display:flex;flex-direction:column;gap:18px}
@@ -192,6 +193,7 @@ td:first-child{font-weight:650}
 @media(max-width:900px){.fund{grid-template-columns:minmax(0,1fr)}.funders{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;list-style:none;padding:0}
 .news li{background:var(--deep);border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:6px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px}
+#newsList:not(.all)>li:nth-child(n+10){display:none}
 .news .tag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#000;background:var(--gold);border-radius:3px;padding:3px 8px}
 .news time{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .news h3{font-size:20px;line-height:1.25}
@@ -202,6 +204,8 @@ td:first-child{font-weight:650}
 .photos figure.pan{grid-column:1/-1}
 .photos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 40%;border-radius:6px;display:block;background:var(--soft)}
 .photos figure.pan img{aspect-ratio:auto}
+.photos img{filter:grayscale(1) contrast(1.05);transition:filter .4s}
+.photos figure:hover img{filter:none}
 .photos figure{margin:0}
 .photos .ph{aspect-ratio:3/2;border:1px dashed #3a3d42;border-radius:6px;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:14px}
 .photos figcaption{margin-top:8px;font-size:15px;color:var(--ink);border-left:3px solid var(--c,var(--gold));padding-left:10px}
@@ -252,7 +256,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Alloy Design Research Lab, home"><img src="logo-full.png" width="851" height="249" alt="ADRL: Alloy Design Research Lab"></a>
     <div class="links">
-      <a href="#research">Research</a><a href="#groups">Groups</a><a href="#people">People</a><a href="#facilities">Facilities</a><a href="#services">Services</a><a href="#partners">Funding</a><a href="#news">News</a><a href="#photos">Photos</a><a href="#positions">Positions</a><a href="#contact">Contact</a>
+      <a href="#research">Research</a><a href="#groups">Groups</a><a href="#people">People</a><a href="#facilities">Facilities</a><a href="#services">Services</a><a href="#partners">Funding</a><a href="#news">News</a><a href="#photos">Photos</a><a href="#positions">Positions</a><a href="#contact">Contact</a><span class="soc navsoc"><a href="https://ca.linkedin.com/company/admtrl" target="_blank" rel="noopener" aria-label="ADRL on LinkedIn" title="ADRL on LinkedIn"><span>in</span></a></span>
     </div>
   </div>
 </nav>
@@ -289,7 +293,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <div class="showbar"><span id="showLabel">Gas atomization and LPBF</span><span class="sdots" id="sdots"><button type="button" aria-label="Show gas atomization and LPBF" aria-current="true"></button><button type="button" aria-label="Show ADRL's REE-free hard magnets"></button><button type="button" aria-label="Show ADRL's high-Si electrical steels"></button><button type="button" aria-label="Show ADRL's first e-motor test at VAT"></button></span></div>
       <dl class="facts">
         <dt>Director</dt><dd>Dr. Clodualdo Aranas Jr. <span class="soc"><a href="https://scholar.google.com/citations?user=bBMBe1cAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar profile" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9z" fill="currentColor"/><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/clod-aranas-66bb4048/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><span>in</span></a><a href="https://www.researchgate.net/profile/Clodualdo-Jr-Aranas" target="_blank" rel="noopener" aria-label="ResearchGate profile" title="ResearchGate"><span>R<sup style="font-size:8px">G</sup></span></a></span></dd>
-        <dt>Home</dt><dd>Mechanical Engineering, University of New Brunswick, Fredericton</dd>
+        <dt>Home</dt><dd>Mechanical Engineering, University of New Brunswick</dd>
         <dt>Team</dt><dd id="factTeam">4 research groups</dd>
       </dl></div>
     </div>
@@ -465,11 +469,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <section class="band" id="news" style="background:var(--soft)">
   <div class="wrap">
     <h2>News</h2>
-    <ul class="news">
+    <ul class="news" id="newsList">
+      <li><span class="tag" style="background:var(--silver)">Event</span><time datetime="2026-12-14">December 14, 2026</time><h3>ADRL Holiday Luncheon</h3><p>Join the Alloy Design Research Lab for our holiday luncheon on Monday, December 14, from 11:30 AM to 1:30 PM in the Alumni Lounge, Alumni Memorial Building, UNB Fredericton.</p></li>
+      <li><span class="tag">Award</span><time datetime="2026-12-03">December 2026</time><h3>ResearchNB Research Professional Fund awarded to ADRL</h3><p>Dr. Clodualdo Aranas Jr. received a 2026–2027 Research Professional Fund award for the project "Building Canadian Materials-to-Motor Capability for Electrification."</p><a href="https://researchnb.ca/award-announcement-rpf-26/" target="_blank" rel="noopener">Read the announcement ↗</a></li>
+      <li><span class="tag">Award</span><time datetime="2026-11-30">November 2026</time><h3>Dual-Use Technology Challenge award from ResearchNB and ACOA</h3><p>ADRL was funded for "Dual-Use Rare-Earth-Free Electric Motors for Drone Applications Enabled by High-Silicon Electrical Steels."</p><a href="https://researchnb.ca/dual-use-tech-challenge/" target="_blank" rel="noopener">Read the announcement ↗</a></li>
       <li><span class="tag">New publication</span><time datetime="2026">2026</time><h3>Hot deformation behavior and microstructural evolution of additively manufactured A205 aluminium alloy: as-built and heat-treated conditions</h3><p><i>Materials Science and Engineering: A</i>, 2026.</p><a href="https://doi.org/10.1016/j.msea.2026.150570" target="_blank" rel="noopener">Read the paper ↗</a></li>
+      <li><span class="tag">Award</span><time datetime="2026-08-30">August 2026</time><h3>Equipment and Infrastructure Support Fund from ResearchNB</h3><p>Support for "Sustainable Recycling of Permanent Magnets for Clean Energy Applications," strengthening New Brunswick's capacity in magnetic materials and electric motor technologies.</p><a href="https://researchnb.ca/award-announcement-equipment-and-infrastructure-support-fund/" target="_blank" rel="noopener">Read the announcement ↗</a></li>
       <li><span class="tag">New publication</span><time datetime="2026-08-05">August 2026</time><h3>Evolution of microstructure and texture in high silicon non-oriented electrical steel produced by hot dipping and diffusion annealing</h3><p>G. Mishra, Y. He, C. Aranas Jr. <i>Journal of Materials Science</i>, 2026.</p><a href="https://link.springer.com/article/10.1007/s10853-026-13174-0" target="_blank" rel="noopener">Read the paper ↗</a></li>
+      <li><span class="tag">Award</span><time datetime="2026-05-19">May 2026</time><h3>Student Support Fund from ResearchNB</h3><p>Funding to hire students for "Alloy Design and Processing of Recycled Aluminum for Electric Motor Casings."</p><a href="https://researchnb.ca/award-announcement-student-support-fund/" target="_blank" rel="noopener">Read the announcement ↗</a></li>
       <li><time datetime="2025-12">December 2025</time><h3>UNB magnetic materials research will drive Canadian EVs forward</h3><p>ADRL is developing rare-earth-free permanent magnets for electric vehicle motors with CanmetMATERIALS, Ontario Tech University and Victory Advanced Technologies.</p><a href="https://blogs.unb.ca/newsroom/2025/12/magnetic-materials-research.php" target="_blank" rel="noopener">Read the UNB story ↗</a></li>
     </ul>
+    <button type="button" class="copy" id="newsMore" hidden style="margin-top:20px">View all news</button>
   </div>
 </section>
 
@@ -489,7 +499,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <h2>Positions</h2>
     <p class="lead" style="margin-top:12px">There are no open positions at the moment.</p>
     <ul class="news" style="grid-template-columns:minmax(0,1fr);max-width:760px">
-      <li style="border-top-color:var(--em)"><span class="tag" style="background:var(--em)">Coming soon</span><h3>Two MScE positions in electric motor design</h3><p>We will soon be recruiting two MScE students to work on electric motors for EVs. We are looking for students with expertise in mechanical design, electromagnetic simulation and thermal analysis.</p><p style="color:var(--ink)">Please wait for the official announcement before inquiring.</p></li>
+      <li style="border-top-color:var(--em)"><span class="tag" style="background:var(--em)">Coming soon</span><h3>Two fully-funded MScE positions in electric motor design</h3><p>We will soon be recruiting two MScE students to work on electric motors for EVs. We are looking for students with expertise in mechanical design, electromagnetic simulation and thermal analysis.</p><p style="color:var(--ink)">Please wait for the official announcement before inquiring.</p></li>
     </ul>
   </div>
 </section>
@@ -643,6 +653,8 @@ showSlide(0);
 const cb=document.getElementById('copyEmail');
 cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('clod.aranas@unb.ca');cb.textContent='Copied'}catch(_){cb.textContent='Select the address to copy'}setTimeout(()=>cb.textContent='Copy email',2200)});
 }
+
+{const L=document.getElementById('newsList'),B=document.getElementById('newsMore');if(L&&B){const n=L.children.length;if(n>9){B.hidden=false;B.textContent=`View all news (${n})`;B.addEventListener('click',()=>{const a=L.classList.toggle('all');B.textContent=a?'Show fewer':`View all news (${n})`;if(!a)L.scrollIntoView({block:'start'})})}}}
 </script>
 </body>
 </html>
