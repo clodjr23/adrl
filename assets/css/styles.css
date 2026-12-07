@@ -25,6 +25,7 @@ nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,t
 nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:112%;font-size:19px;text-decoration:none;margin-right:auto;color:var(--gold)}
 .brand img{height:46px;width:auto;display:block}
+.brand a{display:block}.brand .unb img{height:38px}.bdiv{width:1px;height:34px;background:#4a4d52;margin:0 4px}
 .links{display:flex;gap:4px 18px;flex-wrap:wrap}
 .links a{text-decoration:none;font-size:15px;color:var(--mute);padding:6px 0}
 .links a:hover{color:var(--gold)}
@@ -260,4 +261,5 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
  .links>a{padding:10px 0;font-size:17px;border-top:1px solid var(--rule)}
  .navsoc{margin:10px 0 0;top:0;align-self:flex-start}
  .brand img{height:40px}
+ .brand{gap:8px}.brand .unb img{height:32px}.bdiv{height:28px;margin:0 2px}
 }
