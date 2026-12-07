@@ -27,7 +27,7 @@ nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12
 .brand img{height:46px;width:auto;display:block}
 .brand a{display:block}.brand .unb img{height:38px}.bdiv{width:1px;height:34px;background:#4a4d52;margin:0 4px}
 .links{display:flex;align-items:center;gap:4px 18px;flex-wrap:nowrap;white-space:nowrap}
-@media(max-width:1260px){.links{gap:4px 13px}.links a{font-size:14px}}
+@media(max-width:1300px){nav .wrap{column-gap:16px}.brand{gap:7px}.brand img{height:38px}.brand .unb img{height:32px}.bdiv{height:28px;margin:0 2px}.links{gap:4px 12px}.links a{font-size:14px}}
 .links a{text-decoration:none;font-size:15px;color:var(--mute);padding:6px 0}
 .links a:hover{color:var(--gold)}
 .hero{padding-bottom:0}
@@ -245,7 +245,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 @media(prefers-reduced-motion:reduce){.logo.anim{display:none}.logo.still{display:block}}
 /* mobile menu: logos stay left, tabs fold into the menu button when they no longer fit on one line */
 .navtoggle{display:none}
-@media(max-width:1140px){
+@media(max-width:1040px){
  nav{position:sticky}
  html{scroll-padding-top:72px}
  .navtoggle{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--ink);cursor:pointer}
